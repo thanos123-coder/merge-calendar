@@ -1,0 +1,57 @@
+{
+  "title": "Tests depend on the code change",
+  "note": "Make c depend on b instead of a. The shared docs path delays b until round 2, so c now waits until round 3.",
+  "input": {
+    "reviews": [
+      {
+        "owner": "Sam",
+        "capacity": 2
+      },
+      {
+        "owner": "Ali",
+        "capacity": 1
+      }
+    ],
+    "changes": [
+      {
+        "id": "a",
+        "owner": "Sam",
+        "paths": "docs",
+        "after": ""
+      },
+      {
+        "id": "b",
+        "owner": "Ali",
+        "paths": "docs,code",
+        "after": ""
+      },
+      {
+        "id": "c",
+        "owner": "Sam",
+        "paths": "test",
+        "after": "b"
+      }
+    ]
+  },
+  "table": "rounds",
+  "expected": [
+    {
+      "round": 1,
+      "id": "a",
+      "owner": "Sam",
+      "paths": "docs"
+    },
+    {
+      "round": 2,
+      "id": "b",
+      "owner": "Ali",
+      "paths": "docs, code"
+    },
+    {
+      "round": 3,
+      "id": "c",
+      "owner": "Sam",
+      "paths": "test"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Merge Calendar",
+  "slug": "merge-calendar",
+  "job": "Plan merge batches where file overlap, ownership and prerequisite chains constrain reviewer capacity.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A maintainer has six proposed changes for two reviewers. Two touch the same file and one depends on a change still awaiting review. A queue based solely on arrival can overbook a reviewer.",
+  "tables": {
+    "reviews": "owner is unique and capacity gives whole reviews per round.",
+    "changes": "id is unique, owner names the reviewer, paths and after list comma-separated files and prerequisite change IDs. The id field cannot contain commas or leading or trailing whitespace."
+  },
+  "method": "Form rounds using only prerequisites completed in earlier rounds. Reserve reviewer slots and disjoint file sets in input order. Log each deferral and stop with unresolved evidence when no progress remains.",
+  "handoff": "Publish the round list and wait reasons to reviewers. Change a reviewer or split an overlapping file edit and compare the final round.",
+  "limits": "File equality is literal. Semantic conflicts, changing diffs and actual merge safety need independent CI. This is a planning aid.",
+  "checks": "A prerequisite forces a later round. Two overlapping paths cannot share a round. A cycle stalls explicitly.",
+  "pilot": "Replay a day of reviews and compare predicted waits against observed overlapping work.",
+  "review": {
+    "change": "Added named owners and paths behind the scheduling bounds, along with a longest prerequisite chain.",
+    "guide": "Filter boundDrivers to setsOverallBound to see which bottlenecks tie at the minimum. Follow criticalChain for a concrete series of dependent changes and try moving ownership or changing capacity.",
+    "test": "Two owners and two paths tie at two rounds alongside a two-change chain. A cycle suppresses the bound witnesses until the blockers are resolved.",
+    "limit": "A bound can be tight without being achievable. Only one longest chain is displayed, and reducing a single bottleneck can leave the others unchanged."
+  },
+  "upgrade": {
+    "table": "bounds",
+    "title": "Trace review delays to their cause",
+    "guide": "Check blockers for the first stalled prerequisite, cycle or zero-capacity reviewer. When every change fits, compare actual rounds with the largest of the three lower bounds. A positive gap may warrant a different order.",
+    "example": "The chain a then c needs two rounds. Sharing docs between a and b independently requires two, matching the sample plan.",
+    "change": "Added dependency cycle detection, root causes for stalled changes and schedule lower bounds.",
+    "limit": "A lower bound can be optimistic because it treats each type of constraint separately. A gap does not prove that the schedule can be shorter."
+  },
+  "tip": "Use blocking change IDs to find the earlier claimant on a shared path. Extra reviewer capacity alone cannot clear that conflict."
+}

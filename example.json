@@ -1,0 +1,32 @@
+{
+  "reviews": [
+    {
+      "owner": "Sam",
+      "capacity": 2
+    },
+    {
+      "owner": "Ali",
+      "capacity": 1
+    }
+  ],
+  "changes": [
+    {
+      "id": "a",
+      "owner": "Sam",
+      "paths": "docs",
+      "after": ""
+    },
+    {
+      "id": "b",
+      "owner": "Ali",
+      "paths": "docs,code",
+      "after": ""
+    },
+    {
+      "id": "c",
+      "owner": "Sam",
+      "paths": "test",
+      "after": "a"
+    }
+  ]
+}
